@@ -101,6 +101,7 @@ public final class Http {
 			@Override
 			public void run() {
 				String r = null;
+				Log.d("ojhub", "HTTP " + method + " " + url);
 				try {
 					r = req(method, url, body, body == null ? null : URLENC);
 				} catch (IOException e) {
@@ -110,6 +111,7 @@ public final class Http {
 				Exec.UI.post(new Runnable() {
 					@Override
 					public void run() {
+						Log.d("ojhub", "HTTP " + method + " " + url + " done with " + data);
 						d.done(data);
 					}
 				});

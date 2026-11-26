@@ -9,6 +9,9 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.app.Activity;
+import android.os.Build;
+import android.widget.Button;
 
 import org.json.JSONObject;
 
@@ -70,6 +73,16 @@ public final class PageMyProfile {
 			// TODO: кнопка enterCode1 -> verifyWindow, когда будет страница верификации
 		}
 
+		Button logout = new Button(J.context);
+		logout.setText("Выйти");
+		logout.setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				logout(J.context);
+			}
+		});
+		col.addView(logout);
+
 		ScrollView sv = new ScrollView(J.context);
 		sv.addView(col, new FrameLayout.LayoutParams(
 				ViewGroup.LayoutParams.MATCH_PARENT,
@@ -78,6 +91,25 @@ public final class PageMyProfile {
 		J.helperMain.addView(sv, new FrameLayout.LayoutParams(
 				ViewGroup.LayoutParams.MATCH_PARENT,
 				ViewGroup.LayoutParams.MATCH_PARENT));
+	}
+
+	private static void logout(Activity a) {
+		AppState.setToken("");
+		AppState.thisUser = AppState.defaultUser();
+		LikesState.polls.clear();
+		LikesState.data.get("p").clear();
+		LikesState.data.get("c").clear();
+		LikesState.data.get("n").clear();
+		LikesState.data.get("g").clear();
+		LikesState.data.get("w").clear();
+		LikesState.data.get("f").clear();
+		LikesState.data.get("v").clear();
+		Fingerprint.reset();
+		App.saveAll();
+
+		if (a != null) {
+			a.finishAffinity();
+		}
 	}
 
 	private static View row(JailContext J, String label, String value) {
