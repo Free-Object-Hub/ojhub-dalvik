@@ -8,11 +8,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
-import android.widget.CheckBox;
-import android.widget.RadioGroup;
-import android.widget.RadioButton;
 
-import org.json.JSONObject;
 import org.json.JSONArray;
 import org.json.JSONException;
 
@@ -103,58 +99,14 @@ public final class PageNews {
 						row.addView(line);
 						col.addView(row);
 
-						// Poll renderer (initial implementation)
+						// Опрос: рендер и голосование в Poll.java
 						if (item != null) {
 							JSONArray poll = item.optJSONArray(12);
-
 							if (poll != null && poll.length() > 1) {
-								JSONObject pollCfg = poll.optJSONObject(0);
-								boolean multi = pollCfg != null &&
-										(pollCfg.optBoolean("m", false) ||
-										 pollCfg.optInt("m", 0) == 1);
-
-								boolean closed = pollCfg != null &&
-										pollCfg.optInt("c", 0) == 1;
-
 								LinearLayout pollBox = new LinearLayout(J.context);
 								pollBox.setOrientation(LinearLayout.VERTICAL);
 								pollBox.setPadding(dp(8), dp(8), dp(8), dp(8));
-
-								TextView pollTitle = new TextView(J.context);
-								pollTitle.setText("Опрос");
-								pollTitle.setTextSize(16);
-								pollTitle.setTypeface(null, android.graphics.Typeface.BOLD);
-								pollBox.addView(pollTitle);
-
-								// Аналог GHE: !closed && thisUser.isActive === 1
-								boolean canVote = !closed && AppState.thisUser.optInt("isActive", 1) == 1;
-
-								if (multi) {
-									for (int k = 1; k < poll.length(); k++) {
-										if (canVote) {
-											CheckBox option = new CheckBox(J.context);
-											option.setText(poll.optString(k, ""));
-											pollBox.addView(option);
-										} else {
-											TextView optionText = new TextView(J.context);
-											optionText.setText(poll.optString(k, ""));
-											pollBox.addView(optionText);
-										}
-									}
-								} else {
-									for (int k = 1; k < poll.length(); k++) {
-										if (canVote) {
-											RadioButton option = new RadioButton(J.context);
-											option.setText(poll.optString(k, ""));
-											pollBox.addView(option);
-										} else {
-											TextView optionText = new TextView(J.context);
-											optionText.setText(poll.optString(k, ""));
-											pollBox.addView(optionText);
-										}
-									}
-								}
-
+								Poll.render(J, pollBox, item.optInt(0, 0), poll);
 								row.addView(pollBox);
 							}
 						}
@@ -163,19 +115,13 @@ public final class PageNews {
 					// Если пришло больше, чем рисуем, значит есть ещё страница:
 					// добавляем кнопку "показать больше" в самый конец.
 					if (a.length() > 10) {
-						// final - потому что используем b внутри onClick.
 						final Button b = new Button(J.context);
 						b.setText("показать больше");
 
-						// Что делать по нажатию.
-						// MIOBOMB: выглядит как замыкание, я не люблю замыкания
 						b.setOnClickListener(new View.OnClickListener() {
 							@Override
 							public void onClick(View v) {
-								// Сначала убираем саму кнопку, чтобы её
-								// нельзя было нажать дважды, пока грузится.
 								col.removeView(b);
-								// И просим следующую страницу.
 								more(jId, col, page + 1);
 							}
 						});

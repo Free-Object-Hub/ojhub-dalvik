@@ -109,10 +109,16 @@ public final class PageLogin {
 					} else {
 						String alt = Altcha.makePayloadB64(algo, challenge, n, salt,
 								ch.getString("signature"));
+						JSONObject fpd = Fingerprint.generate(App.appCtx);
+						String device = fpd.optString("device", "");
+						String deviceDynamic = fpd.optString("deviceDynamic", "");
+
 						raw = Http.req("POST", URL_LOGIN,
 								"username=" + URLEncoder.encode(u, "UTF-8")
 								+ "&password=" + URLEncoder.encode(pw, "UTF-8")
-								+ "&" + FIELD_ALTCHA + "=" + URLEncoder.encode(alt, "UTF-8"),
+								+ "&" + FIELD_ALTCHA + "=" + URLEncoder.encode(alt, "UTF-8")
+								+ (device.length() > 0 ? "&device=" + device : "")
+								+ (deviceDynamic.length() > 0 ? "&deviceDynamic=" + deviceDynamic : ""),
 								Http.URLENC);
 						user = new JSONArray(raw).optJSONObject(0);
 						if (user == null) err = "Unexpected response";
@@ -147,6 +153,9 @@ public final class PageLogin {
 			} else {
 				AppState.thisUser = user; // на диск уйдёт в onStop через saveAll
 				AppState.setToken(token); // сразу: Prefs, заголовок user-token, сброс кеша Http
+				LikesState.init();
+				PageMain.pageMain(jId);
+				return;
 			}
 		}
 
