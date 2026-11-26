@@ -2,6 +2,7 @@ package xyz.objecthub.android;
 
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
@@ -10,6 +11,8 @@ import android.widget.TextView;
 
 import org.json.JSONArray;
 import org.json.JSONException;
+
+import static xyz.objecthub.android.Dp.dp;
 
 public final class PageNews {
 	private PageNews() {}
@@ -63,32 +66,37 @@ public final class PageNews {
 					int n = a.length();
 					if (n > 10) n = 10;
 
-					// Одна итерация цикла = одна новость на экране.
 					for (int i = 0; i < n; i++) {
 						JSONArray item = a.optJSONArray(i);
 
-						// Строка новости: вертикальный контейнер
-						// с двумя текстами внутри.
 						LinearLayout row = new LinearLayout(J.context);
 						row.setOrientation(LinearLayout.VERTICAL);
-
-						// Отступы в пикселях (слева, сверху, справа, снизу).
-						// На экранах с разной плотностью пиксели разные,
-						// это мы поправим позже через dp.
-						// самое время объяснить мне как работает dp!
-						row.setPadding(24, 16, 24, 16);
+						row.setPadding(dp(8), dp(6), dp(8), dp(6));
 
 						TextView title = new TextView(J.context);
 						title.setTextSize(18);
-						// optString(индекс, "") = взять строку или "" если нет.
 						title.setText(item == null ? "" : item.optString(1, ""));
 
 						TextView text = new TextView(J.context);
 						text.setText(item == null ? "" : item.optString(2, ""));
 
-						// Кладём тексты в строку, а строку - в список.
-						row.addView(title);
-						row.addView(text);
+						LinearLayout line = new LinearLayout(J.context);
+						line.setOrientation(LinearLayout.HORIZONTAL);
+
+						ImageView av = new ImageView(J.context);
+						av.setScaleType(ImageView.ScaleType.CENTER_CROP);
+						line.addView(av, new LinearLayout.LayoutParams(dp(48), dp(48)));
+						ImageLoader.load(av, item == null ? "" : item.optString(11, ""), dp(48));
+
+						LinearLayout texts = new LinearLayout(J.context);
+						texts.setOrientation(LinearLayout.VERTICAL);
+						texts.setPadding(dp(8), 0, 0, 0);
+						texts.addView(title);
+						texts.addView(text);
+						line.addView(texts, new LinearLayout.LayoutParams(
+								0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+						row.addView(line);
 						col.addView(row);
 					}
 
