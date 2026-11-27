@@ -30,7 +30,7 @@ aapt2 compile + link -> javac -> d8 -> jar (кладёт dex в apk) -> zipalign
 Файлов три, и запускать надо не build.sh:  
   
 - build.sh - общий сборщик. Платформу не знает, всё получает через переменные окружения  
-- freebsdBuild.sh - точка входа для всех Unix-систем. Назван в честь freebsd лишь потому что это десктоп MIOBOMB'а  
+- freebsdBuild.sh - точка входа для FreeBSD и всех Linux-систем. Назван в честь FreeBSD лишь потому что это десктоп MIOBOMB'а  
 - termuxBuild.sh - точка входа для Termux  
   
 Точки входа настраивают окружение, докачивают недостающее (build-tools, android.jar, r8lib.jar) и сами зовут build.sh. Результат: ojhub-dalvik-ДАТА_ВРЕМЯ.apk  
