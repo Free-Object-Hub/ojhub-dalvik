@@ -1,5 +1,7 @@
 package xyz.objecthub.android;
 
+import java.util.HashSet;
+
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -12,6 +14,7 @@ import android.widget.TextView;
 import android.app.Activity;
 import android.os.Build;
 import android.widget.Button;
+import android.app.Dialog;
 
 import org.json.JSONObject;
 
@@ -83,6 +86,16 @@ public final class PageMyProfile {
 		});
 		col.addView(logout);
 
+		Button debugLikes = new Button(J.context);
+		debugLikes.setText("Debug likes");
+		debugLikes.setOnClickListener(new View.OnClickListener() {
+			@Override
+			public void onClick(View v) {
+				showLikesDebug(jId);
+			}
+		});
+		col.addView(debugLikes);
+
 		ScrollView sv = new ScrollView(J.context);
 		sv.addView(col, new FrameLayout.LayoutParams(
 				ViewGroup.LayoutParams.MATCH_PARENT,
@@ -110,6 +123,43 @@ public final class PageMyProfile {
 		if (a != null) {
 			a.finishAffinity();
 		}
+	}
+
+	// author: GigaChat 4
+	public static void showLikesDebug(final int jId) {
+		JailContext J = JailRuntime.live(jId);
+		if (J == null || J.context == null) return;
+
+		StringBuilder b = new StringBuilder();
+		b.append("-- likes data --\n");
+		for (String ch : LikesState.data.keySet()) {
+			HashSet<Integer> set = LikesState.data.get(ch);
+			b.append(ch).append(":");
+			if (set == null || set.isEmpty()) {
+				b.append(" empty\n");
+				continue;
+			}
+			for (int id : set) b.append(' ').append(id);
+			b.append('\n');
+		}
+
+		b.append("-- polls --\n");
+		if (LikesState.polls.isEmpty()) {
+			b.append("empty\n");
+		} else {
+			for (String k : LikesState.polls.keySet()) {
+				Integer m = LikesState.polls.get(k);
+				b.append(k).append(" -> ").append(m == null ? "null" : m).append('\n');
+			}
+		}
+
+		final android.app.Dialog d = new android.app.Dialog(J.context);
+		d.setTitle("debug likes");
+		android.widget.TextView tv = new android.widget.TextView(J.context);
+		tv.setText(b.toString());
+		tv.setPadding(dp(8), dp(8), dp(8), dp(8));
+		d.setContentView(tv);
+		Dialogs.show(d);
 	}
 
 	private static View row(JailContext J, String label, String value) {
