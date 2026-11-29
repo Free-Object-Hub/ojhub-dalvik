@@ -214,6 +214,18 @@ public final class JailContext {
 			}
 		});
 
+		J.link.actions.put("newscomms", new VirtualLink.Call() {
+			@Override
+			public void call(Object value) {
+				int id = 0;
+				try {
+					id = Integer.parseInt(String.valueOf(value));
+				} catch (NumberFormatException e) {
+				}
+				PageNewsComms.pageNewsComms(J.id, id);
+			}
+		});
+
 		//
 	}
 
