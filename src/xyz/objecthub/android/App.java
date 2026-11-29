@@ -18,6 +18,11 @@ public class App extends Application {
         super.onCreate();
         appCtx = getApplicationContext();
 
+		// GigaChat я же куда надо вставил?
+		AppState.load();
+		Fingerprint.generate(App.appCtx);
+		LikesState.init();
+
         // VirtualLink — чистая Java (гоняется javac без SDK), лог подставляем снаружи.
         VirtualLink.log = new VirtualLink.Log() {
             @Override

@@ -68,9 +68,6 @@ public final class JailRuntime {
 
 	// это продолжение рестарта наверно
 	public static void onActivityCreate(Activity a) {
-		AppState.load();
-		Fingerprint.generate(App.appCtx);
-		LikesState.init();
 		if (!alive) {
 			restore();
 			alive = true;
