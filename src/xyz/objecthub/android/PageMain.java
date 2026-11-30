@@ -42,7 +42,7 @@ public final class PageMain {
 				dp(48), dp(48)));
 
 		TextView t = new TextView(J.context);
-		t.setText("OjHub Dalvik: Ikarus Edition");
+		t.setText("OjHub Dalvik: Early Alpha");
 		t.setTextSize(20);
 		t.setGravity(Gravity.CENTER);
 		col.addView(t);
