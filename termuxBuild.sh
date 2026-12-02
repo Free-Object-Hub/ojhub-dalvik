@@ -6,7 +6,11 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 . "$HERE/tools/fetch.sh"
 
 TOOLS=${TOOLS:-$HOME/android-tools}
-AJAR=${AJAR:-$TOOLS/android-4.4.2/android.jar}
+if [ "${LEGACYDROID:-0}" = 1 ]; then
+	AJAR=${AJAR:-$TOOLS/android-2.3.3/android.jar}
+else
+	AJAR=${AJAR:-$TOOLS/android-4.4.2/android.jar}
+fi
 R8=${R8:-$TOOLS/r8lib.jar}
 OUT=${OUT:-$HOME/storage/downloads/dalvik}
 T=${T:-$PREFIX/tmp/ojhub-build}

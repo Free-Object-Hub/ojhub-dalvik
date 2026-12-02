@@ -74,7 +74,8 @@ sh termuxBuild.sh
 - OUT - куда положить apk  
 - T - каталог сборки (по умолчанию в TMPDIR или /tmp)  
 - KS - путь к debug keystore  
-- MINSDK / TARGETSDK - по умолчанию 19 и 34  
+- MINSDK / TARGETSDK - по умолчанию 19 и 34
+- LEGACYDROID - 1: вариант для Android 2.3 (minSdk 9), см. legacy/README.md. Основная сборка от этого флага не зависит  
 - SDK, BTV, PLAT - SDK, версия build-tools, платформа  
 - AJAR - путь к android.jar  
 - R8 - jar с классом com.android.tools.r8.D8 (в наших скриптах это r8lib.jar)  
