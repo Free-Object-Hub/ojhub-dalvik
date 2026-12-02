@@ -25,8 +25,7 @@ public final class Shell {
 		Drawable div = ta.getDrawable(0);
 		ta.recycle();
 		if (div != null) {
-			shell.setDividerDrawable(div);
-			shell.setShowDividers(LinearLayout.SHOW_DIVIDER_MIDDLE);
+			Compat.dividers(shell, div);
 		}
 
 		FrameLayout host = new FrameLayout(a);

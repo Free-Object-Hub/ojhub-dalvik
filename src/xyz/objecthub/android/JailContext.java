@@ -1,6 +1,5 @@
 package xyz.objecthub.android;
 
-import android.app.ActionBar;
 import android.app.Activity;
 import android.util.Log;
 import android.view.View;
@@ -163,15 +162,13 @@ public final class JailContext {
 
 	/** Адрес джейла — subtitle системного ActionBar, не своя шапка. */
 	private void paintSubtitle() {
-		ActionBar bar = context == null ? null : context.getActionBar();
-		if (bar == null) return;
+		if (context == null) return;
 		String addr = link.search();
-		bar.setSubtitle(addr == null || "?".equals(addr) ? null : addr);
+		Compat.subtitle(context, addr == null || "?".equals(addr) ? null : addr);
 	}
 
 	private void clearSubtitle() {
-		ActionBar bar = context == null ? null : context.getActionBar();
-		if (bar != null) bar.setSubtitle(null);
+		if (context != null) Compat.subtitle(context, null);
 	}
 
 	// это аналог link.actions из newHelper link

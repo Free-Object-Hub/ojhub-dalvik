@@ -54,7 +54,7 @@ public final class PageMyProfile {
 			s.setPadding(dp(7), dp(7), dp(7), dp(7));
 			GradientDrawable frame = new GradientDrawable();
 			frame.setStroke(dp(1), Color.GRAY);
-			s.setBackground(frame);
+			s.setBackgroundDrawable(frame);
 			col.addView(s, new LinearLayout.LayoutParams(
 					ViewGroup.LayoutParams.MATCH_PARENT,
 					ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -121,7 +121,7 @@ public final class PageMyProfile {
 		App.saveAll();
 
 		if (a != null) {
-			a.finishAffinity();
+			Compat.closeAll(a);
 		}
 	}
 

@@ -52,9 +52,8 @@ public final class DesktopSwitcher {
     }
 
     private static Button button(LinearLayout bar, String text, boolean active) {
-        Button t = new Button(bar.getContext(), null, android.R.attr.buttonBarButtonStyle);
+        Button t = Compat.barButton(bar.getContext());
         t.setText(text);
-        t.setAllCaps(false);
         t.setMinWidth(0);
         t.setMinimumWidth(0);
         if (active) t.setTypeface(Typeface.DEFAULT_BOLD);

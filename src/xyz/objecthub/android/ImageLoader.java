@@ -2,24 +2,40 @@ package xyz.objecthub.android;
 
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.util.LruCache;
 import android.widget.ImageView;
 
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.Iterator;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /** Картинки: загрузка в Exec.IMG, результат в UI. Кеш только в памяти. */
 public final class ImageLoader {
-	// 1/8 heap, в КБ. Приватный кеш загрузчика, а не глобал приложения
-	private static final LruCache<String, Bitmap> cache = new LruCache<String, Bitmap>(
-			(int) (Runtime.getRuntime().maxMemory() / 1024 / 8)) {
-		@Override
-		protected int sizeOf(String k, Bitmap b) {
-			return b.getRowBytes() * b.getHeight() / 1024;
+	// 1/8 heap, в КБ. Приватный кеш загрузчика, а не глобал приложения.
+	// LinkedHashMap вместо android.util.LruCache (API 12). Только UI-поток (get и put там).
+	private static final int MAX_KB = (int) (Runtime.getRuntime().maxMemory() / 1024 / 8);
+	private static final LinkedHashMap<String, Bitmap> cache =
+			new LinkedHashMap<String, Bitmap>(16, 0.75f, true);
+	private static int cacheKb;
+
+	private static int kb(Bitmap b) {
+		return b.getRowBytes() * b.getHeight() / 1024;
+	}
+
+	private static void put(String url, Bitmap b) {
+		Bitmap old = cache.put(url, b);
+		if (old != null) cacheKb -= kb(old);
+		cacheKb += kb(b);
+		// как LruCache.trimToSize: если одна картинка больше всего кеша, вылетает и она
+		Iterator<Map.Entry<String, Bitmap>> it = cache.entrySet().iterator();
+		while (cacheKb > MAX_KB && it.hasNext()) {
+			cacheKb -= kb(it.next().getValue());
+			it.remove();
 		}
-	};
+	}
 
 	private ImageLoader() {}
 
@@ -43,7 +59,7 @@ public final class ImageLoader {
 				Exec.UI.post(new Runnable() {
 					@Override
 					public void run() {
-						cache.put(url, bm);
+						put(url, bm);
 						// ImageView мог уйти или получить другой URL
 						if (url.equals(iv.getTag())) iv.setImageBitmap(bm);
 					}
