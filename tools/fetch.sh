@@ -24,9 +24,8 @@ get() {
 # jar-файлы и zip проверяем на целостность: битая докачка хуже её отсутствия
 is_zip() { jar tf "$1" >/dev/null 2>&1; }
 
-# android.jar API 19 (с LEGACYDROID=1 API 10). Репозиторий-зеркало платформ; переопредели AJAR_URL, если 404.
-if [ "${LEGACYDROID:-0}" = 1 ]; then AJAR_API=10; else AJAR_API=19; fi
-AJAR_URL=${AJAR_URL:-https://github.com/Sable/android-platforms/raw/master/android-$AJAR_API/android.jar}
+# android.jar API 19. Репозиторий-зеркало платформ; URL не проверял, переопредели AJAR_URL, если 404.
+AJAR_URL=${AJAR_URL:-https://github.com/Sable/android-platforms/raw/master/android-19/android.jar}
 ensure_ajar() {
 	[ -f "$AJAR" ] && return 0
 	get "$AJAR_URL" "$AJAR" || die "не скачался android.jar. Положи руками: $AJAR"

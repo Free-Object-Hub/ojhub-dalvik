@@ -15,13 +15,8 @@ esac
 TOOLS=${TOOLS:-$HOME/android-tools}
 SDK=${SDK:-$HOME/android-sdk}
 BTV=${BTV:-34.0.0}
-if [ "${LEGACYDROID:-0}" = 1 ]; then
-	PLAT=${PLAT:-10}
-	AJAR=${AJAR:-$TOOLS/android-2.3.3/android.jar}
-else
-	PLAT=${PLAT:-19}
-	AJAR=${AJAR:-$TOOLS/android-4.4.2/android.jar}
-fi
+PLAT=${PLAT:-19}
+AJAR=${AJAR:-$TOOLS/android-4.4.2/android.jar}
 R8=${R8:-$TOOLS/r8lib.jar}
 
 case "$OS" in
