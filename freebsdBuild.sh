@@ -17,7 +17,7 @@ SDK=${SDK:-$HOME/android-sdk}
 BTV=${BTV:-34.0.0}
 PLAT=${PLAT:-19}
 AJAR=${AJAR:-$TOOLS/android-4.4.2/android.jar}
-R8=${R8:-$TOOLS/r8lib.jar}
+8=${R8:-$TOOLS/r8lib.jar}
 
 case "$OS" in
 FreeBSD)

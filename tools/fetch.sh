@@ -26,11 +26,6 @@ is_zip() { jar tf "$1" >/dev/null 2>&1; }
 
 # android.jar API 19. Репозиторий-зеркало платформ; URL не проверял, переопредели AJAR_URL, если 404.
 AJAR_URL=${AJAR_URL:-https://github.com/Sable/android-platforms/raw/master/android-19/android.jar}
-ensure_ajar() {
-	[ -f "$AJAR" ] && return 0
-	get "$AJAR_URL" "$AJAR" || die "не скачался android.jar. Положи руками: $AJAR"
-	is_zip "$AJAR" || { rm -f "$AJAR"; die "android.jar битый (URL: $AJAR_URL)"; }
-}
 
 # R8/D8 из Google Maven. Версию я не проверял: если 404, глянь актуальную
 # на maven.google.com (com/android/tools/r8) и задай R8_VER=.

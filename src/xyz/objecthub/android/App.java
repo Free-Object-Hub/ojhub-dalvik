@@ -3,8 +3,8 @@ package xyz.objecthub.android;
 import android.app.Application;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
-import android.os.StrictMode;
 import android.util.Log;
+import android.os.StrictMode;
 
 /**
  * onCreate почти пустой. Тяжёлое — лениво.

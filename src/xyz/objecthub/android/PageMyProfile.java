@@ -164,7 +164,7 @@ public final class PageMyProfile {
 
 	private static View row(JailContext J, String label, String value) {
 		TextView t = new TextView(J.context);
-		t.setText(value.isEmpty() ? label + ":" : label + ": " + value);
+		t.setText(value.length() == 0 ? label + ":" : label + ": " + value);
 		t.setTextSize(16);
 		t.setPadding(0, dp(8), 0, dp(4));
 		return t;
