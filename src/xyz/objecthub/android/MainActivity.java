@@ -14,7 +14,9 @@ public class MainActivity extends Activity {
 	protected void onCreate(Bundle savedInstanceState) {
 		boolean night = (getResources().getConfiguration().uiMode
 			& Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-		setTheme(Compat.theme(night));
+		setTheme(night
+			? android.R.style.Theme_DeviceDefault
+			: android.R.style.Theme_DeviceDefault_Light);
 		// XXX: патч интернета для Android 4.4, смотреть в Tls.java
 		Tls.init(this);
 		// блять какого хуя тут пробелы вместо табов грок я тебя уебашу

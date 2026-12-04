@@ -38,7 +38,10 @@ public class App extends Application {
             StrictMode.setThreadPolicy(new StrictMode.ThreadPolicy.Builder()
                     .detectDiskReads().detectDiskWrites().detectNetwork()
                     .penaltyLog().build());
-            Compat.strictVm();
+            StrictMode.setVmPolicy(new StrictMode.VmPolicy.Builder()
+                    .detectActivityLeaks().detectLeakedClosableObjects()
+                    .detectLeakedRegistrationObjects()
+                    .penaltyLog().build());
         }
     }
 
