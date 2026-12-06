@@ -13,7 +13,9 @@ T=${T:-$PREFIX/tmp/ojhub-build}
 AAPT2=${AAPT2:-aapt2}
 ZIPALIGN=${ZIPALIGN:-zipalign}
 APKSIGNER=${APKSIGNER:-apksigner}
-export TOOLS AJAR R8 OUT T AAPT2 ZIPALIGN APKSIGNER
+# install: открывает системный установщик Android на этом же телефоне
+INSTALL=${INSTALL:-termux-open --view --content-type application/vnd.android.package-archive}
+export TOOLS AJAR R8 OUT T AAPT2 ZIPALIGN APKSIGNER INSTALL
 
 # На Termux root не нужен, поэтому пакеты ставим сами
 MISSING=""
@@ -34,4 +36,4 @@ fi
 ensure_ajar
 ensure_r8
 
-exec sh "$HERE/build.sh"
+exec sh "$HERE/build.sh" "$@"

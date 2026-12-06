@@ -34,11 +34,19 @@ Linux)
 	AAPT2_HINT="build-tools Google - это x86_64 glibc. На ARM и musl (Alpine) они не запустятся. Свой aapt2 можно задать через AAPT2="
 	;;
 esac
-export TOOLS SDK BTV PLAT JAVA_HOME AJAR R8
+# install: adb install без выбора устройства. -r нужен, чтобы обновлять уже
+# установленный ojhub-dalvik (без него adb падает с ALREADY_EXISTS)
+INSTALL=${INSTALL:-adb install -r}
+export TOOLS SDK BTV PLAT JAVA_HOME AJAR R8 INSTALL
 
 # Невозможное: падаем с командой
 [ -n "${JAVA_HOME:-}" ] && [ -x "$JAVA_HOME/bin/javac" ] \
 	|| die "нет JDK (JAVA_HOME=${JAVA_HOME:-пусто}). $JDK_HINT"
+
+if [ "${1:-}" = install ]; then
+	command -v "${INSTALL%% *}" >/dev/null 2>&1 \
+		|| die "нет ${INSTALL%% *}. FreeBSD: doas pkg install android-tools-adb; Debian/Ubuntu: sudo apt install adb"
+fi
 
 # Возможное: докачиваем
 ensure_buildtools
@@ -49,4 +57,4 @@ ensure_r8
 "$SDK/build-tools/$BTV/aapt2" version >/dev/null 2>&1 \
 	|| die "aapt2 не запускается. $AAPT2_HINT"
 
-exec sh "$HERE/build.sh"
+exec sh "$HERE/build.sh" "$@"

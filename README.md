@@ -41,6 +41,8 @@ aapt2 compile + link -> javac -> d8 -> jar (кладёт dex в apk) -> zipalign
   
 Точки входа настраивают окружение, докачивают недостающее (build-tools, android.jar, r8lib.jar) и сами зовут build.sh. Результат: ojhub-dalvik-ДАТА_ВРЕМЯ.apk  
   
+Команда install (`sh freebsdBuild.sh install`, `sh termuxBuild.sh install`) после сборки ещё и ставит apk. На FreeBSD/Linux это `adb install -r` без выбора устройства (должно быть подключено ровно одно). В Termux открывается системный установщик на этом же телефоне. Свою команду можно задать через INSTALL  
+  
 ### FreeBSD
   
 Нативный JDK 17, а build-tools (Linux-бинарники) работают через linuxulator  

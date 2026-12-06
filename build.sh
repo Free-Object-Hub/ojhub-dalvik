@@ -13,6 +13,10 @@
 # OUT            куда положить apk
 # KS             debug keystore
 # T              каталог сборки
+# INSTALL        команда установки apk; apk добавляется последним аргументом.
+#                Приходит от freebsdBuild.sh / termuxBuild.sh, нужна только для install
+#
+# Использование: sh build.sh [install]. С install после сборки ставит apk
 
 set -eu
 
@@ -20,6 +24,15 @@ DEBUG=${DEBUG:-1}
 echo "debug status: $DEBUG"
 
 die() { echo "ошибка: $*" >&2; exit 1; }
+
+ACTION=${1:-build}
+case "$ACTION" in
+build | install) ;;
+*) die "неизвестная команда: $ACTION (есть: build, install)" ;;
+esac
+if [ "$ACTION" = install ] && [ -z "${INSTALL:-}" ]; then
+	die "команда install не настроена для этой платформы (задай INSTALL=)"
+fi
 
 SDK=${SDK:-$HOME/android-sdk}
 BTV=${BTV:-34.0.0}
@@ -114,3 +127,8 @@ $APKSIGNER sign --ks "$KS" --ks-pass pass:android --key-pass pass:android \
 mkdir -p "$OUT"
 mv "$T/$APK" "$OUT/$APK"
 echo "готово: $OUT/$APK"
+
+if [ "$ACTION" = install ]; then
+	echo "ставлю: $INSTALL $OUT/$APK"
+	$INSTALL "$OUT/$APK"
+fi
