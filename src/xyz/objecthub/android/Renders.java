@@ -138,43 +138,6 @@ public final class Renders {
 		return "больше года назад";
 	}
 
-	/**
-	 * Лайк/дизлайк. sendType - type для send/like (новость 2, коммент новости 5),
-	 * stateCh - индекс в LikesState.chIdToStr (новость 2 -> "n", коммент 5 -> "c").
-	 * Перерисовывает себя в box, как Poll.render.
-	 */
-	public static void likeBar(final JailContext J, final LinearLayout box, final int id,
-			int likes, int disls, final int sendType, final int stateCh) {
-		box.removeAllViews();
-		box.setOrientation(LinearLayout.HORIZONTAL);
-
-		String ch = LikesState.chIdToStr.get(Integer.valueOf(stateCh));
-		int mine = ch == null ? 0 : LikesState.get(ch, id); // -1 лайк, 1 дизлайк
-
-		Button l = new Button(J.context);
-		l.setText("+ " + likes);
-		if (mine == -1) l.setTextColor(0xFF2E7D32);
-		l.setOnClickListener(new View.OnClickListener() {
-			@Override
-			public void onClick(View v) {
-				Likes.vote(J, box, id, sendType, stateCh, 0);
-			}
-		});
-
-		Button d = new Button(J.context);
-		d.setText("- " + disls);
-		if (mine == 1) d.setTextColor(0xFFC62828);
-		d.setOnClickListener(new View.OnClickListener() {
-			@Override
-			public void onClick(View v) {
-				Likes.vote(J, box, id, sendType, stateCh, 1);
-			}
-		});
-
-		box.addView(l);
-		box.addView(d);
-	}
-
 	/** Новость целиком (полный текст, без обрезки) для PageNewsComms. Markdown пока нет - plain. */
 	public static void newsFull(final JailContext J, final LinearLayout box, final JSONArray item) {
 		final int newsId = item.optInt(0, 0);
@@ -222,10 +185,8 @@ public final class Renders {
 		}
 
 		JSONArray st = item.optJSONArray(8); // [likes, dislikes, comms]
-		LinearLayout bar = new LinearLayout(J.context);
-		box.addView(bar);
-		likeBar(J, bar, newsId, st == null ? 0 : st.optInt(0, 0),
-				st == null ? 0 : st.optInt(1, 0), 2, 2);
+		box.addView(Likes.bar(J, newsId, st == null ? 0 : st.optInt(0, 0),
+				st == null ? 0 : st.optInt(1, 0), 2, 2));
 	}
 
 	/**
@@ -263,8 +224,7 @@ public final class Renders {
 			text.setPadding(0, dp(4), 0, dp(4));
 
 			JSONArray st = item.optJSONArray(5); // [likes, dislikes]
-			LinearLayout bar = new LinearLayout(J.context);
-			likeBar(J, bar, id, st == null ? 0 : st.optInt(0, 0),
+			LinearLayout bar = Likes.bar(J, id, st == null ? 0 : st.optInt(0, 0),
 					st == null ? 0 : st.optInt(1, 0), 5, 5);
 
 			row.addView(name);
